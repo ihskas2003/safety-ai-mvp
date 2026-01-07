@@ -2,6 +2,9 @@ import { analyzeEmergencyAudio } from "./azureAI";
 import { storage } from "./firebase";
 import { ref, uploadBytes } from "firebase/storage";
 
+import RiskBadge from "./components/RiskBadge";
+
+
 
 import { useState, useRef, useEffect } from "react";
 
@@ -184,6 +187,9 @@ analyzeEmergencyAudio().then(setAiResult);
         EMERGENCY
       </button>
 
+        
+
+
       {isRecording && (
         <p style={{ marginTop: "20px", color: "orange" }}>
           🎙️ Recording audio...
@@ -197,6 +203,13 @@ analyzeEmergencyAudio().then(setAiResult);
     <p><strong>Accuracy:</strong> {location.accuracy} meters</p>
   </div>
 )}
+
+
+      <div>
+        <RiskBadge level="HIGH" />
+        <RiskBadge level="MEDIUM" />
+        <RiskBadge level="LOW" />
+      </div>
 
 
       {audioURL && (
